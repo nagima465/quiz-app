@@ -173,3 +173,20 @@ els.again.addEventListener("click", () => { showBest(); show("start"); });
 
 showBest();
 show("start");
+
+/* check that the API is reachable as soon as the page opens */
+async function checkApi() {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 10000);
+  try {
+    const res = await fetch("https://opentdb.com/api_count_global.php", { signal: ctrl.signal });
+    if (!res.ok) throw new Error("HTTP_" + res.status);
+    await res.json();
+    setApi(true);
+  } catch (e) {
+    setApi(false);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+checkApi();
