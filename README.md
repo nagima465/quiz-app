@@ -9,8 +9,8 @@ Course project: **Web Programming and Design (Frontend)**, Ala-Too International
 |------|------|
 | Live site | https://nagima465.github.io/quiz-app/ |
 | GitHub repository | https://github.com/nagima465/quiz-app |
-| Figma mockup | _add the Figma link_ |
-| Presentation (PDF) | _add the link_ |
+| Figma mockup | https://www.figma.com/design/VZJJAQGlae6Znzb4NJPETp/Quiz-App-with-API-Integration |
+| Presentation (PDF) | https://nagima465.github.io/quiz-app/presentation.pdf |
 
 ## Features
 
