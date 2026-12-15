@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BrainBox — викторина</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236d28d9'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='bold' text-anchor='middle' fill='%23fff' font-family='Arial'%3E?%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="normalize.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>🧠 BrainBox</h1>
+      <span id="apiStatus" class="api-status" role="status">API: проверка…</span>
+    </header>
+
+    <section id="startScreen" class="card">
+      <h2>Проверь свои знания</h2>
+      <p class="best">Лучший результат: <b id="bestScore">—</b></p>
+      <label>Категория
+        <select id="category">
+          <option value="9">Общие знания</option>
+          <option value="17">Наука и природа</option>
+          <option value="18">Компьютеры</option>
+          <option value="21">Спорт</option>
+          <option value="22">География</option>
+          <option value="23">История</option>
+        </select>
+      </label>
+      <label>Сложность
+        <select id="difficulty">
+          <option value="easy">Лёгкая</option>
+          <option value="medium">Средняя</option>
+          <option value="hard">Сложная</option>
+        </select>
+      </label>
+      <label>Количество вопросов
+        <select id="amount">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="15">15</option>
+        </select>
+      </label>
+      <button id="startBtn" class="primary" type="button">Начать</button>
+      <p id="startError" class="error" hidden></p>
+    </section>
+
+    <section id="loadingScreen" class="card center" hidden>
+      <div class="spinner"></div>
+      <p>Загружаем вопросы…</p>
+    </section>
+
+    <section id="quizScreen" class="card" hidden>
+      <div class="bar"><div id="progress" class="bar-fill"></div></div>
+      <div class="qhead">
+        <span id="qNumber">1 / 10</span>
+        <span id="timer" class="timer">20</span>
+        <span id="scoreNow">Очки: 0</span>
+      </div>
+      <p id="qCategory" class="qcat"></p>
+      <h2 id="question"></h2>
+      <div id="answers" class="answers"></div>
+      <button id="nextBtn" class="primary" type="button" hidden>Дальше</button>
+    </section>
+
+    <section id="resultScreen" class="card center" hidden>
+      <h2>Готово!</h2>
+      <p class="big"><span id="finalScore">0</span> / <span id="finalTotal">0</span></p>
+      <p id="verdict"></p>
+      <ul id="review" class="review"></ul>
+      <button id="againBtn" class="primary" type="button">Играть ещё</button>
+    </section>
+  </main>
+  <footer class="footer">Данные: Open Trivia DB · Учебный проект, группа SCA-25A</footer>
+  <script src="script.js"></script>
+</body>
+</html>
